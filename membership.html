@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StageFitness membership fees and online registration form.">
+  <title>StageFitness | Membership</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Stage<span>Fitness</span></a>
+
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">&#9776; Menu</button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="membership.html" class="active" aria-current="page">Membership</a></li>
+        <li><a href="payment.html">Pay</a></li>
+        <li><a href="bmi.html">BMI Calculator</a></li>
+        <li><a href="card.html">Member Card</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Membership</h1>
+      <p>Affordable plans for students, staff and the community.</p>
+    </div>
+  </section>
+
+<section class="container section two-col">
+  <div>
+    <h2>Membership fees</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Membership fees in Kenya Shillings (KSh)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Daily</th>
+            <th scope="col">Monthly</th>
+            <th scope="col">Semester</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Student</th>
+            <td>100</td>
+            <td>1,000</td>
+
+            <td style="background-color: #ffe2d3; font-weight: bold;">3,500 &#9733; Best value</td>
+          </tr>
+          <tr>
+            <th scope="row">Staff</th>
+            <td>200</td>
+            <td>2,000</td>
+            <td>7,000</td>
+          </tr>
+          <tr>
+            <th scope="row">Community</th>
+            <td>300</td>
+            <td>3,000</td>
+            <td>10,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Every membership includes</h3>
+    <ul class="tick-list">
+      <li>Full access to the gym floor</li>
+      <li>All group classes</li>
+      <li>A free fitness assessment with a trainer</li>
+      <li>Locker and shower access</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="images/weights.jpg" alt="Man picking up a dumbbell from the weight rack">
+    <figcaption>Free weights area</figcaption>
+  </figure>
+</section>
+
+<section class="container section">
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Can I pay with M-Pesa?</summary>
+    <p>Yes. Pay at the front desk using our M-Pesa till number, or in cash.</p>
+  </details>
+  <details>
+    <summary>I have never been to a gym. Is that OK?</summary>
+    <p>Absolutely! Every new member gets a free induction session with a trainer.</p>
+  </details>
+  <details>
+    <summary>What happens during the long holidays?</summary>
+    <p>Semester memberships can be paused during the long vacation at no cost.</p>
+  </details>
+</section>
+
+<section class="container section">
+  <h2 id="join">Membership registration form</h2>
+  <p>Fields marked <span class="required">*</span> are required.</p>
+
+  <form id="join-form" action="#" method="post">
+
+    <fieldset>
+      <legend>1. Personal details</legend>
+
+      <label for="fullname">Full name <span class="required">*</span></label>
+      <input type="text" id="fullname" name="fullname" placeholder="e.g. Faith Chebet" required>
+
+      <label for="regno">Registration or staff number</label>
+      <input type="text" id="regno" name="regno" placeholder="e.g. BSC/COM/0123/24">
+
+      <label for="email">Email address <span class="required">*</span></label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="phone">Phone number <span class="required">*</span></label>
+      <input type="tel" id="phone" name="phone" placeholder="07XXXXXXXX"
+             pattern="0[17][0-9]{8}" title="10 digits starting with 07 or 01" required>
+
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob" name="dob">
+    </fieldset>
+<fieldset>
+  <legend>2. Membership choice</legend>
+
+  <label for="category">Category <span class="required">*</span></label>
+  <select id="category" name="category" required>
+    <option value="">-- Select one --</option>
+    <option value="Student">Student</option>
+    <option value="Staff">Staff</option>
+    <option value="Community">Community</option>
+  </select>
+
+  <fieldset class="choice-group">
+    <legend>Plan <span class="required">*</span></legend>
+    <label><input type="radio" name="plan" value="Daily" required> Daily</label>
+    <label><input type="radio" name="plan" value="Monthly"> Monthly</label>
+    <label><input type="radio" name="plan" value="Semester"> Semester</label>
+  </fieldset>
+
+  <label for="start">Preferred start date</label>
+  <input type="date" id="start" name="start">
+
+  <fieldset class="choice-group">
+    <legend>Classes you are interested in</legend>
+    <label><input type="checkbox" name="interests" value="HIIT"> HIIT</label>
+    <label><input type="checkbox" name="interests" value="Spinning"> Spinning</label>
+    <label><input type="checkbox" name="interests" value="Zumba"> Zumba</label>
+    <label><input type="checkbox" name="interests" value="Strength"> Strength</label>
+    <label><input type="checkbox" name="interests" value="Yoga"> Yoga</label>
+    <label><input type="checkbox" name="interests" value="Boxing"> Boxing</label>
+  </fieldset>
+</fieldset>
+<fieldset>
+      <legend>3. Health and goals</legend>
+
+      <label for="days">How many days a week do you plan to train?</label>
+      <input type="number" id="days" name="days" min="1" max="7" value="3">
+
+      <label for="level">Current fitness level</label>
+      <select id="level" name="level">
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+
+      <label for="health">Any health conditions or injuries our trainers should know about?</label>
+      <textarea id="health" name="health" rows="4" placeholder="e.g. asthma, knee injury"></textarea>
+    </fieldset>
+
+    <label class="agree">
+      <input type="checkbox" name="agree" required>
+      I agree to follow the StageFitness gym rules. <span class="required">*</span>
+    </label>
+
+    <div class="form-buttons">
+      <button type="submit" class="btn">Submit registration</button>
+      <button type="reset" class="btn btn-secondary">Clear form</button>
+    </div>
+  </form>
+
+  <p id="form-message" class="form-message" hidden></p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <h3>StageFitness</h3>
+      <address>
+        Next to the Students' Centre<br>
+        Moi University Main Campus, Kesses<br>
+        Phone: <a href="tel:+254740456310">0740456310</a><br>
+        Email: <a href="mailto:stagefitnessmoi@gmail.com">stagefitnessmoi@gmail.com</a>
+      </address>
+    </div>
+    <div>
+      <a class="btn btn-whatsapp" data-whatsapp="Hello StageFitness!" target="_blank" rel="noopener">WhatsApp us</a>
+
+      <button type="button" class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Back to top &uarr;</button>
+    </div>
+  </div>
+  <p class="copyright">&copy; <span id="year">2026</span> StageFitness, Moi University. Designed &amp; built by <strong>Lewis Kipkemoi</strong>.</p>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

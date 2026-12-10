@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your Body Mass Index (BMI) with the StageFitness BMI calculator.">
+  <title>StageFitness | Member Card</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Stage<span>Fitness</span></a>
+
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">&#9776; Menu</button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="payment.html">Pay</a></li>
+        <li><a href="bmi.html">BMI Calculator</a></li>
+        <li><a href="card.html" class="active" aria-current="page">Member Card</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-banner no-print">
+    <div class="container">
+      <h1>Member Card</h1>
+      <p>Pay first, then print your card. No valid card, no entry to the gym.</p>
+    </div>
+  </section>
+
+  <section class="container section" id="card-locked" hidden>
+    <div class="info-box">
+      <h2>Pay first to unlock your gym card</h2>
+      <p id="locked-text"></p>
+      <a href="payment.html" class="btn">Pay with M-Pesa</a>
+      <a href="account.html" class="btn btn-secondary">My account</a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="two-col">
+      <form id="card-form" class="no-print">
+        <fieldset>
+          <legend>Your details</legend>
+          <label for="card-name">Full name</label>
+          <input type="text" id="card-name" placeholder="e.g. Lewis Kipkemoi" maxlength="40">
+
+          <label for="card-id">Registration / ID number</label>
+          <input type="text" id="card-id" placeholder="e.g. SC/B/0000/00" maxlength="20">
+
+          <label for="card-cat">Category</label>
+          <select id="card-cat">
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+            <option value="Community">Community</option>
+          </select>
+
+          <label for="card-plan">Plan</label>
+          <select id="card-plan">
+            <option value="Daily">Daily</option>
+            <option value="Monthly" selected>Monthly</option>
+            <option value="Semester">Semester</option>
+          </select>
+
+          <label for="card-date">Valid until</label>
+          <input type="date" id="card-date">
+
+          <label for="card-photo">Passport photo (stays on your device)</label>
+          <input type="file" id="card-photo" accept="image/*">
+
+          <label for="card-emg">Emergency contact phone</label>
+          <input type="tel" id="card-emg" placeholder="e.g. 0700 000 000" maxlength="20">
+        </fieldset>
+        <div class="form-buttons">
+          <button type="button" id="print-btn" class="btn">Print my card</button>
+        </div>
+        <p><small>Tip: in the print window choose &ldquo;Actual size&rdquo; (100%), print on thick paper, cut out each card and laminate it.</small></p>
+      </form>
+
+      <div id="print-area">
+        <div class="card-sheet">
+          <div class="gym-card gym-card-front">
+            <div class="gc-logo">Stage<span>Fitness</span></div>
+            <div class="gc-photo"><img id="c-photo" alt="Member photo" hidden><span id="c-photo-ph">Photo</span></div>
+            <p class="gc-label">Member card</p>
+            <p class="gc-name" id="c-name">Your Name</p>
+            <div class="gc-row">
+              <div><span>Reg / ID No.</span><strong id="c-id">&mdash;</strong></div>
+              <div><span>Category</span><strong id="c-cat">Student</strong></div>
+            </div>
+            <div class="gc-row">
+              <div><span>Plan</span><strong id="c-plan">Monthly</strong></div>
+              <div><span>Valid until</span><strong id="c-date">&mdash;</strong></div>
+            </div>
+          </div>
+
+          <div class="gym-card gym-card-back">
+            <h4>Gym rules</h4>
+            <ul>
+              <li>Show this card at the desk every visit.</li>
+              <li>Wear sports shoes; bring a towel.</li>
+              <li>Re-rack weights after use.</li>
+              <li>Card is personal, not transferable.</li>
+            </ul>
+            <p>Emergency contact: <strong id="c-emg">&mdash;</strong></p>
+            <div class="gc-qr" id="c-qr"></div>
+            <div class="gc-sign">Member signature</div>
+            <p>Next to the Students' Centre, Moi University Main Campus &middot; 0740 456 310</p>
+          </div>
+        </div>
+        <p class="card-help no-print">Live preview: the card updates as you type.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <h3>StageFitness</h3>
+      <address>
+        Next to the Students' Centre<br>
+        Moi University Main Campus, Kesses<br>
+        Phone: <a href="tel:+254740456310">0740456310</a><br>
+        Email: <a href="mailto:stagefitnessmoi@gmail.com">stagefitnessmoi@gmail.com</a>
+      </address>
+    </div>
+    <div>
+      <a class="btn btn-whatsapp" data-whatsapp="Hello StageFitness!" target="_blank" rel="noopener">WhatsApp us</a>
+
+      <button type="button" class="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">Back to top &uarr;</button>
+    </div>
+  </div>
+  <p class="copyright">&copy; <span id="year">2026</span> StageFitness, Moi University. Designed &amp; built by <strong>Lewis Kipkemoi</strong>.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/card.js"></script>
+
+</body>
+</html>

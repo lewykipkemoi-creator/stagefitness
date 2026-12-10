@@ -1,0 +1,90 @@
+STAGEFITNESS LAB - REVIEW QUESTIONS
+Name: Lewis Kipkemoi
+Reg No: COM/B/4045/26
+
+1. Name the three ways of adding CSS to a page. Give one advantage and one disadvantage of each.
+
+Answer:
+Inline CSS is written in the style attribute of one element, for example the offer banner on the Home page. Advantage: it is quick for a single element and it overrides other rules. Disadvantage: it cannot be reused and it makes the HTML messy.
+
+Internal CSS is written inside a <style> tag in the head of one page, as in bmi.html. Advantage: the styles are in the same file as the page, so they are easy to find and test. Disadvantage: they only work on that one page, so the code must be copied to every other page that needs it.
+
+External CSS is written in a separate .css file and linked with <link>, as in css/style.css. Advantage: one file styles the whole website, so one change updates every page. Disadvantage: it needs an extra file, and if the link path is wrong the page shows without any styling.
+
+
+2. The offer banner on the Home page has an inline background colour, and a rule in style.css also sets its background colour. Which one wins, and why?
+
+Answer:
+The inline style wins. Inline styles have a higher specificity than rules in an internal or external stylesheet, so the browser applies the colour written in the style attribute. The only way for the style.css rule to beat it would be to add !important to that rule.
+
+
+3. Why do we write ../images/hero.jpg in style.css but images/hero.jpg in index.html?
+
+Answer:
+A path is always worked out from the file where it is written. index.html is in the main project folder, so it can reach the images folder directly with images/hero.jpg. style.css is inside the css folder, so it must first go up one level to the main folder using ../ and then into the images folder.
+
+
+4. What is the difference between section, article and aside? Give an example of each from the StageFitness site.
+
+Answer:
+A section groups related content under one theme, usually with a heading. Example: the "Why train with us" section on the Home page.
+
+An article is a self-contained piece of content that would still make sense on its own. Example: each class card on the Home page (HIIT, Group Fitness, Strength) or the "What our members say" block.
+
+An aside is extra content that is related to the main content but is not the main point. Example: the "Opening hours" box on the Home page.
+
+
+5. In the timetable, why does the 6:00 PM row have only five td cells when the 6:00 AM row has six?
+
+Answer:
+The Wednesday cell in the 5:00 PM row, "Strength Clinic (2 hours)", uses rowspan="2", so it stretches down into the 6:00 PM row and already occupies the Wednesday column there. The 6:00 PM row therefore only needs cells for the other five days, while the 6:00 AM row has no rowspan above it and needs one cell for each of the six days.
+
+
+6. What is the difference between an id and a class? Which one did we use for menu-toggle, and why?
+
+Answer:
+An id must be unique and can be used on only one element in a page. A class can be given to many elements and is meant for sharing the same style.
+
+The Menu button has both. The id="menu-toggle" is used by JavaScript, because document.getElementById("menu-toggle") needs to find exactly one element. The class="menu-toggle" is used by the CSS to style the button and to show or hide it on small screens.
+
+
+7. Why must the for attribute of a label match the id of its input? Name two benefits.
+
+Answer:
+The for attribute is what connects a label to one particular input. If the two do not match, the browser does not know which input the text belongs to. Benefits: clicking or tapping the label puts the cursor in the input (or selects the radio button or checkbox), which is easier on a phone; and screen readers read the label aloud when the input is selected, which helps visually impaired users.
+
+
+8. All three radio buttons in the form have name="plan". What would happen if each had a different name?
+
+Answer:
+Radio buttons with the same name belong to one group, so choosing one automatically unselects the others, and the form sends a single value for plan. If each had a different name, they would be three separate groups, the visitor could select all three plans at the same time, and the form would send three separate values instead of one choice.
+
+
+9. Why do we load main.js at the end of the body and not in the head? What attribute would let us load it in the head safely?
+
+Answer:
+The browser reads the page from top to bottom. If the script is loaded in the head, it runs before the elements on the page exist, so getElementById returns null and the code fails. Putting it at the end of the body means all the elements are already there when the script runs. The defer attribute lets us load it in the head safely, because the script is downloaded while the page loads but only runs after the HTML has been fully read.
+
+
+10. Why does main.js check if (greeting) before changing the greeting?
+
+Answer:
+The greeting element exists only on the Home page. On the other pages, getElementById("greeting") returns null, and trying to change the text of null causes an error that can stop the rest of the script from running. The if (greeting) check makes the code run only when the element exists, so main.js can be shared safely by every page.
+
+
+11. In calculateBMI(), why do we need parseFloat()? What is NaN?
+
+Answer:
+Whatever a visitor types into an input box is read by JavaScript as text (a string). parseFloat() converts that text into a decimal number so it can be used in the BMI calculation. NaN means "Not a Number". It is the result when the text cannot be turned into a number, for example when the box is empty or contains letters. The code uses isNaN() to catch this and show an error message instead of a wrong answer.
+
+
+12. What does event.preventDefault() do in the form and BMI scripts? What happens if you remove it?
+
+Answer:
+It stops the browser's default action for a submitted form, which is to reload the page or send the data to another page. This lets our JavaScript handle the form instead and show the thank-you message or the BMI result on the same page. If we remove it, the page reloads as soon as the form is submitted and the message or result disappears immediately.
+
+
+13. Explain in your own words what navLinks.classList.toggle("open") does, and how the CSS uses the result.
+
+Answer:
+Each time the Menu button is clicked, toggle adds the class "open" to the navigation list if it is not there, and removes it if it is. On small screens the CSS hides the menu with .nav-links { display: none; }, and the rule .nav-links.open { display: flex; } shows it when the class "open" is present. So tapping the button once opens the menu and tapping it again closes it.
